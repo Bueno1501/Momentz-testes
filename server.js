@@ -13,7 +13,6 @@ const fornecedoresRoutes = require('./routes/fornecedoresRoutes');
 const presentesRoutes = require('./routes/presentesRoutes');
 const orcamentoRouter = require('./routes/orcamentoRoutes');
 const mercadoPagoRoutes = require('./routes/mercadoPagoRoutes');
-
 const app = express();
 
 app.use(cors());
