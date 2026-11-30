@@ -13,6 +13,11 @@ const fornecedoresRoutes = require('./routes/fornecedoresRoutes');
 const presentesRoutes = require('./routes/presentesRoutes');
 const orcamentoRouter = require('./routes/orcamentoRoutes');
 const mercadoPagoRoutes = require('./routes/mercadoPagoRoutes');
+
+// Justificativa: a API utiliza JWT no cabecalho Authorization: Bearer.
+// Nao foi identificado uso de cookies para autenticacao.
+// Revisar esta excecao caso a autenticacao passe a utilizar cookies.
+// nosemgrep: javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage
 const app = express();
 
 app.use(cors());
