@@ -1,4 +1,4 @@
-const mysql   = require('mysql2');
+const mysql  = require('mysql2');
 
 const conexao = mysql.createConnection({
     host: process.env.DB_HOST,
@@ -10,7 +10,7 @@ const conexao = mysql.createConnection({
 conexao.connect((erro) => {
 
     if (erro){
-        console.log('Erro ao conectar no banco de dados!');
+        console.log('Erro nessa bagaça');
         console.log(erro);
         return;
     }

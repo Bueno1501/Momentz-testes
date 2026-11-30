@@ -8,10 +8,6 @@ const {
     gerarUrlTemporaria
 } = require('../services/r2Service');
 
-// ============================================================
-// CADASTRAR EVENTO
-// ============================================================
-
 const cadastrarEvento = (req, res) => {
 
     const {
@@ -24,7 +20,6 @@ const cadastrarEvento = (req, res) => {
         estado_evento
     } = req.body;
 
-    // O ID vem do JWT, não do corpo da requisição.
     const usuarioId = req.usuario.usuario_id;
 
     const tokenConvite = crypto.randomBytes(32).toString('hex');
@@ -45,7 +40,6 @@ const cadastrarEvento = (req, res) => {
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
-    // Gera um código de até 10 caracteres.
     const codigoEvento = `EVE${crypto.randomBytes(4).toString('hex').slice(0, 7).toUpperCase()}`;
 
     conexao.query(
@@ -89,10 +83,6 @@ const cadastrarEvento = (req, res) => {
 };
 
 
-// ============================================================
-// BUSCAR TODOS OS EVENTOS DO ADMINISTRADOR
-// ============================================================
-
 const buscarEventoUsuario = (req, res) => {
 
     const usuarioId = req.usuario.usuario_id;
@@ -124,9 +114,6 @@ const buscarEventoUsuario = (req, res) => {
 };
 
 
-// ============================================================
-// ACESSAR EVENTO PELO CÓDIGO
-// ============================================================
 
 const acessarEvento = (req, res) => {
 

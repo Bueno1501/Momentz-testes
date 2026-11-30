@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
+import '../utils/validacao_cadastro.dart';
 import 'login_screen.dart';
 
 class CadastroUsuarioScreen extends StatefulWidget {
@@ -164,28 +165,32 @@ class _CadastroUsuarioScreenState extends State<CadastroUsuarioScreen> {
 
     FocusScope.of(context).unfocus();
 
-    if (nomeController.text.trim().isEmpty ||
-        emailController.text.trim().isEmpty ||
-        senhaController.text.isEmpty ||
-        confirmarSenhaController.text.isEmpty) {
+    // TESTE UNITÁRIO - CAMPOS OBRIGATÓRIOS
+    if (!ValidacaoCadastro.camposPreenchidos(
+      nome: nomeController.text,
+      email: emailController.text,
+      senha: senhaController.text,
+      confirmarSenha: confirmarSenhaController.text,
+    )) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Preencha todos os campos.')),
       );
       return;
     }
 
-    if (senhaController.text != confirmarSenhaController.text) {
+    // TESTE UNITÁRIO - CONFIRMAÇÃO DE SENHA
+    if (!ValidacaoCadastro.senhasCoincidem(
+      senhaController.text,
+      confirmarSenhaController.text,
+    )) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('As senhas não coincidem.')));
       return;
     }
 
-    final senhaRegex = RegExp(
-      r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#]).{8,}$',
-    );
-
-    if (!senhaRegex.hasMatch(senhaController.text)) {
+    // TESTE UNITÁRIO - VALIDAÇÃO DE SENHA SEGURA
+    if (!ValidacaoCadastro.senhaValida(senhaController.text)) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
@@ -564,7 +569,7 @@ class _CadastroUsuarioScreenState extends State<CadastroUsuarioScreen> {
                                       onChanged: validarConfirmarSenha,
                                       sufixo: IconButton(
                                         icon: Icon(
-                                          mostrarConfirmarSenha
+                                          mostrarSenha
                                               ? Icons.visibility_off_outlined
                                               : Icons.visibility_outlined,
                                           color: Colors.white,
